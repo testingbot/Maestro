@@ -43,17 +43,37 @@ final class EventRecord: NSObject {
         return initializer(instance, selector, name as NSString, displayID, orientation.rawValue)
     }
 
+    /// The screen point of a point in the foreground app's frame space, which the view hierarchy
+    /// uses. Elsewhere they are the same; on a device with a hinge the app's frames stay the cover
+    /// display's while the inner display is lit, where a compatibility-sized app is centered (and
+    /// a full-screen one scaled). XCUICoordinate.screenPoint is XCTest's own mapping to the lit
+    /// display.
+    private static func screenPoint(_ point: CGPoint) -> CGPoint {
+        guard SetHingeAngleHandler.hinge() != nil else { return point }
+        let app = RunningApp.getForegroundApp() ?? XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let frame = app.frame
+        guard !frame.isEmpty else { return point }
+        let mapped = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY))
+            .screenPoint
+        if mapped != point {
+            NSLog("Hinged device: app point (%.0f, %.0f) is screen point (%.0f, %.0f) (app frame %@)",
+                  point.x, point.y, mapped.x, mapped.y, NSCoder.string(for: frame))
+        }
+        return mapped
+    }
+
     func addPointerTouchEvent(at point: CGPoint, touchUpAfter: TimeInterval?) -> Self {
-        var path = PointerEventPath.pathForTouch(at: point)
+        var path = PointerEventPath.pathForTouch(at: Self.screenPoint(point))
         path.offset += touchUpAfter ?? Self.defaultTapDuration
         path.liftUp()
         return add(path)
     }
 
     func addSwipeEvent(start: CGPoint, end: CGPoint, duration: TimeInterval) -> Self {
-        var path = PointerEventPath.pathForTouch(at: start)
+        var path = PointerEventPath.pathForTouch(at: Self.screenPoint(start))
         path.offset += Self.defaultTapDuration
-        path.moveTo(point: end)
+        path.moveTo(point: Self.screenPoint(end))
         path.offset += duration
         path.liftUp()
         return add(path)
