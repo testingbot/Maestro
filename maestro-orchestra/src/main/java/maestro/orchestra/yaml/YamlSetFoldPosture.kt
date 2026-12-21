@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import maestro.device.FoldPosture
 import maestro.orchestra.SetFoldPostureCommand
+import maestro.orchestra.yaml.schema.YamlRequiresOneOf
 import maestro.orchestra.yaml.schema.YamlValues
 
 /**
@@ -25,11 +26,12 @@ import maestro.orchestra.yaml.schema.YamlValues
  *     angle: 40                       # degrees, 0 (folded) to 180 (flat)
  * ```
  */
+@YamlRequiresOneOf("posture", "angle", exclusive = true)
 @JsonDeserialize(using = YamlSetFoldPostureDeserializer::class)
 data class YamlSetFoldPosture(
     @YamlValues(FoldPosture::class)
     val posture: String? = null,
-    val angle: String? = null,
+    val angle: Double? = null,
     val label: String? = null,
     val optional: Boolean = false,
 ) {
@@ -53,12 +55,16 @@ class YamlSetFoldPostureDeserializer : JsonDeserializer<YamlSetFoldPosture>() {
 
         val node = root as JsonNode
         val posture = node.get("posture")?.asText()
-        val angle = node.get("angle")?.asText()
+        val angleNode = node.get("angle")
+        if (angleNode != null && !angleNode.isNumber) {
+            throw IllegalArgumentException("setFoldPosture angle must be a number of degrees from 0 (folded) to 180 (flat), got: ${angleNode.asText()}")
+        }
+        val angle = angleNode?.asDouble()
         if ((posture == null) == (angle == null)) {
             throw IllegalArgumentException("setFoldPosture needs exactly one of 'posture' or 'angle'")
         }
         posture?.let { validatePostureIfLiteral(it) }
-        angle?.let { validateAngleIfLiteral(it) }
+        angle?.let { validateAngle(it) }
 
         return YamlSetFoldPosture(
             posture = posture,
@@ -75,11 +81,9 @@ class YamlSetFoldPostureDeserializer : JsonDeserializer<YamlSetFoldPosture>() {
         }
     }
 
-    private fun validateAngleIfLiteral(angle: String) {
-        if (angle.contains("\${")) return
-        val degrees = angle.trim().toDoubleOrNull()
-        if (degrees == null || degrees < 0 || degrees > 180) {
-            throw IllegalArgumentException("setFoldPosture angle must be a number of degrees from 0 (folded) to 180 (flat), got: $angle")
+    private fun validateAngle(degrees: Double) {
+        if (degrees < 0 || degrees > 180) {
+            throw IllegalArgumentException("setFoldPosture angle must be a number of degrees from 0 (folded) to 180 (flat), got: $degrees")
         }
     }
 }

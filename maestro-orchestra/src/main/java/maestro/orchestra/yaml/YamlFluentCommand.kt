@@ -397,7 +397,7 @@ data class YamlFluentCommand(
                 MaestroCommand(
                     SetFoldPostureCommand(
                         posture = setFoldPosture.posture?.let { maestro.device.FoldPosture.getByName(it)?.name ?: it },
-                        angle = setFoldPosture.angle,
+                        angle = setFoldPosture.angle?.let { if (it % 1.0 == 0.0) it.toLong().toString() else it.toString() },
                         label = setFoldPosture.label,
                         optional = setFoldPosture.optional,
                     )
