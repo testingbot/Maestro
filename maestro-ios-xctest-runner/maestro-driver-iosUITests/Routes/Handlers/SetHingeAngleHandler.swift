@@ -50,10 +50,33 @@ struct SetHingeAngleHandler: HTTPHandler {
             return AppError(message: "The hinge did not reach \(target) degrees (it is at \(reached))").httpResponse
         }
         logger.info("Hinge set to \(reached) degrees (was \(current))")
+        NSLog("Hinge at %.0f degrees: %@", reached, Self.screenGeometry())
         return HTTPResponse(statusCode: .ok)
     }
 
-    static func hinge() -> NSObject? {
+    /// The screens XCTest sees and SpringBoard's frame, for the log: on an iPhone Duo the main
+    /// screen moves to the lit display while the apps' frames stay the cover display's.
+    static func screenGeometry() -> String {
+        func describe(_ screen: XCUIScreen) -> String {
+            let id = (screen.value(forKey: "displayID") as? NSNumber)?.stringValue ?? "?"
+            let isMain = (screen.value(forKey: "isMainScreen") as? NSNumber)?.boolValue ?? false
+            let size = screen.screenshot().image.size
+            return "\(id)\(isMain ? "*" : "") \(Int(size.width))x\(Int(size.height))pt"
+        }
+        let screens = XCUIScreen.screens.map(describe).joined(separator: ", ")
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame
+        return "main \(describe(XCUIScreen.main)); screens [\(screens)]; springboard \(Int(springboard.width))x\(Int(springboard.height))"
+    }
+
+    /// The screen of the lit display: XCUIScreen.main, looked up among XCUIScreen.screens on a
+    /// device with a hinge in case the main instance keeps the display it was created for.
+    static func litScreen() -> XCUIScreen {
+        let main = XCUIScreen.main
+        guard hinge() != nil, let id = main.value(forKey: "displayID") as? NSNumber else { return main }
+        return XCUIScreen.screens.first { ($0.value(forKey: "displayID") as? NSNumber) == id } ?? main
+    }
+
+    nonisolated static func hinge() -> NSObject? {
         let device = XCUIDevice.shared
         guard device.responds(to: NSSelectorFromString("hinge")) else { return nil }
         return device.value(forKey: "hinge") as? NSObject
