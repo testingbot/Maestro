@@ -59,9 +59,10 @@ struct SetHingeAngleHandler: HTTPHandler {
     static func screenGeometry() -> String {
         func describe(_ screen: XCUIScreen) -> String {
             let id = (screen.value(forKey: "displayID") as? NSNumber)?.stringValue ?? "?"
+            // No screenshot here: XCUIScreen.screenshot() records a test failure, which ends the
+            // runner, when the display is off.
             let isMain = (screen.value(forKey: "isMainScreen") as? NSNumber)?.boolValue ?? false
-            let size = screen.screenshot().image.size
-            return "\(id)\(isMain ? "*" : "") \(Int(size.width))x\(Int(size.height))pt"
+            return "\(id)\(isMain ? " (main)" : "")"
         }
         let screens = XCUIScreen.screens.map(describe).joined(separator: ", ")
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame
