@@ -291,6 +291,6 @@ class FlowCommandSchemaTest {
          * cannot join them without someone deciding to let it.
          */
         private val NOT_INTROSPECTABLE =
-            listOf("swipe", "setOrientation", "setAirplaneMode", "setDarkMode")
+            listOf("swipe", "setOrientation", "setFoldPosture", "setAirplaneMode", "setDarkMode")
     }
 }

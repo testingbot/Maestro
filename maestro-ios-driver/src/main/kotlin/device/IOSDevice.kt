@@ -137,6 +137,13 @@ interface IOSDevice : AutoCloseable {
     fun setOrientation(orientation: String)
 
     /**
+     * Sets the hinge of a foldable iPhone, in degrees (0 folded, 180 flat).
+     */
+    fun setHingeAngle(degrees: Double) {
+        throw UnsupportedOperationException("setFoldPosture is not supported by ${this::class.simpleName}")
+    }
+
+    /**
      * @return true if the device's appearance is currently set to dark mode
      */
     fun isDarkModeEnabled(): Boolean

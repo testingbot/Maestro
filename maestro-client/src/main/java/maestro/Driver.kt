@@ -82,6 +82,14 @@ interface Driver {
 
     fun setOrientation(orientation: DeviceOrientation)
 
+    /**
+     * Sets the hinge of a foldable device, in degrees: 0 is folded, 180 is flat.
+     * Only iOS (iPhone Duo, XCUIHinge) implements it.
+     */
+    fun setHingeAngle(degrees: Double) {
+        throw UnsupportedOperationException("setFoldPosture is only supported on a foldable iOS device (iPhone Duo)")
+    }
+
     fun eraseText(charactersToErase: Int)
 
     fun setProxy(host: String, port: Int)

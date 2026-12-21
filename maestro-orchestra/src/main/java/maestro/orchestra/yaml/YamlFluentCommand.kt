@@ -63,6 +63,7 @@ import maestro.orchestra.SetAirplaneModeCommand
 import maestro.orchestra.SetDarkModeCommand
 import maestro.orchestra.SetLocationCommand
 import maestro.orchestra.SetOrientationCommand
+import maestro.orchestra.SetFoldPostureCommand
 import maestro.orchestra.SetPermissionsCommand
 import maestro.orchestra.SourceInfo
 import maestro.orchestra.StartRecordingCommand
@@ -133,6 +134,7 @@ data class YamlFluentCommand(
     val runFlow: YamlRunFlow? = null,
     val setLocation: YamlSetLocation? = null,
     val setOrientation: YamlSetOrientation? = null,
+    val setFoldPosture: YamlSetFoldPosture? = null,
     val repeat: YamlRepeatCommand? = null,
     val copyTextFrom: YamlElementSelectorUnion? = null,
     val setClipboard: YamlSetClipboard? = null,
@@ -391,6 +393,17 @@ data class YamlFluentCommand(
                 )
             )
             
+            setFoldPosture != null -> listOf(
+                MaestroCommand(
+                    SetFoldPostureCommand(
+                        posture = setFoldPosture.posture?.let { maestro.device.FoldPosture.getByName(it)?.name ?: it },
+                        angle = setFoldPosture.angle,
+                        label = setFoldPosture.label,
+                        optional = setFoldPosture.optional,
+                    )
+                )
+            )
+
             repeat != null -> listOf(
                 repeatCommand(repeat, context)
             )
