@@ -736,6 +736,16 @@ class Maestro(
         }
     }
 
+    suspend fun setHingeAngle(degrees: Double, waitForAppToSettle: Boolean = true) {
+        LOGGER.info("Setting the hinge to $degrees degrees")
+
+        runInterruptible(Dispatchers.IO) { driver.setHingeAngle(degrees) }
+
+        if (waitForAppToSettle) {
+            waitForAppToSettle()
+        }
+    }
+
     suspend fun eraseText(charactersToErase: Int) = runInterruptible(Dispatchers.IO) {
         LOGGER.info("Erasing $charactersToErase characters")
 

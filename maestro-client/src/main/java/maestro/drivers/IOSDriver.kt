@@ -462,6 +462,12 @@ class IOSDriver(
         }
     }
 
+    override fun setHingeAngle(degrees: Double) {
+        metrics.measured("operation", mapOf("command" to "setHingeAngle")) {
+            runDeviceCall("setHingeAngle") { iosDevice.setHingeAngle(degrees) }
+        }
+    }
+
     override fun setOrientation(orientation: DeviceOrientation) {
         metrics.measured("operation", mapOf("command" to "setOrientation")) {
             runDeviceCall("setOrientation") { iosDevice.setOrientation(orientation.camelCaseName) }

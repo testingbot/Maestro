@@ -44,6 +44,7 @@ import maestro.orchestra.SetAirplaneModeCommand
 import maestro.orchestra.SetClipboardCommand
 import maestro.orchestra.SetDarkModeCommand
 import maestro.orchestra.SetLocationCommand
+import maestro.orchestra.SetFoldPostureCommand
 import maestro.orchestra.SetOrientationCommand
 import maestro.orchestra.SetPermissionsCommand
 import maestro.orchestra.StartRecordingCommand
@@ -220,6 +221,7 @@ class RunOutputStaysInBundleTest {
             SetDarkModeCommand::class,
             SetLocationCommand::class,
             SetOrientationCommand::class,
+            SetFoldPostureCommand::class,
             SetPermissionsCommand::class,
             StopAppCommand::class,
             StopRecordingCommand::class,

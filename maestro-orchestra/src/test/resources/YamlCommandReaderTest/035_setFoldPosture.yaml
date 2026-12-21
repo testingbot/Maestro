@@ -1,0 +1,13 @@
+appId: com.example.app
+env:
+  posture: laptop
+---
+- setFoldPosture: half_fold
+- setFoldPosture:
+    posture: folded
+    label: Fold the phone
+    optional: true
+- setFoldPosture: open
+- setFoldPosture:
+    angle: 40
+- setFoldPosture: ${posture}

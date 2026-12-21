@@ -46,6 +46,7 @@ import maestro.orchestra.ScrollUntilVisibleCommand
 import maestro.orchestra.SetAirplaneModeCommand
 import maestro.orchestra.SetDarkModeCommand
 import maestro.orchestra.SetLocationCommand
+import maestro.orchestra.SetFoldPostureCommand
 import maestro.orchestra.SetOrientationCommand
 import maestro.orchestra.SetPermissionsCommand
 import maestro.orchestra.StartRecordingCommand
@@ -967,6 +968,28 @@ internal class YamlCommandReaderTest {
         assertThat(error).hasMessageThat().contains("Unknown orientation: \${orientation}")
     }
 
+
+    @Test
+    fun `setFoldPosture with posture names, aliases, angles and env variables`(
+        @YamlFile("035_setFoldPosture.yaml") commands: List<Command>
+    ) {
+        assertThat(commands).containsExactly(
+            ApplyConfigurationCommand(MaestroConfig(
+                appId = "com.example.app",
+            )),
+            DefineVariablesCommand(
+                env = mapOf("posture" to "laptop")
+            ),
+            SetFoldPostureCommand(posture = "HALF_FOLD"),
+            SetFoldPostureCommand(posture = "CLOSED", label = "Fold the phone", optional = true),
+            SetFoldPostureCommand(posture = "FLAT"),
+            SetFoldPostureCommand(angle = "40"),
+            SetFoldPostureCommand(posture = $$"${posture}"),
+        )
+
+        assertThat(commands.drop(2).take(4).map { (it as SetFoldPostureCommand).resolvedAngle() })
+            .containsExactly(90.0, 0.0, 180.0, 40.0).inOrder()
+    }
 
     @Test
     fun `assertScreenshot thresholdPercentage accepts env variable, literal, and default`(

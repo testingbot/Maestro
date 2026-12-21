@@ -141,6 +141,10 @@ class LocalIOSDevice(
         return xcTestDevice.setOrientation(orientation)
     }
 
+    override fun setHingeAngle(degrees: Double) {
+        return xcTestDevice.setHingeAngle(degrees)
+    }
+
     override fun isDarkModeEnabled(): Boolean {
         return xcTestDevice.isDarkModeEnabled()
     }

@@ -112,6 +112,15 @@ struct ViewHierarchyHandler: HTTPHandler {
                 return AXElement(children: [appHierarchy, AXElement(children: statusBars), safariWebViewHierarchy].compactMap { $0 })
             }
 
+            // A foldable iPhone (iPhone Duo) letterboxes an app that does not fit the lit
+            // display (a 375x667 app on the 466x678 cover display), and the app's element frames
+            // are already in screen points there. Shifting them by the size difference sent every
+            // tap ~90 pt right and ~11 pt down of its target (iPhone19,4 / 27.3).
+            if SetHingeAngleHandler.hinge() != nil {
+                NSLog("Skipping offset adjustment on a device with a hinge: app frame \(appWidth)x\(appHeight) in \(deviceWidth)x\(deviceHeight)")
+                return AXElement(children: [appHierarchy, AXElement(children: statusBars), safariWebViewHierarchy].compactMap { $0 })
+            }
+
             let offsetX = deviceWidth - appWidth
             let offsetY = deviceHeight - appHeight
             let offset = WindowOffset(offsetX: offsetX, offsetY: offsetY)

@@ -61,7 +61,9 @@
 		52F0B1B52B3C27F700C6471A /* KeyboardHandlerResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F0B1B42B3C27F700C6471A /* KeyboardHandlerResponse.swift */; };
 		52F33A942AE6823100692902 /* StatusResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F33A932AE6823100692902 /* StatusResponse.swift */; };
 		5B8E0ABC2CD562D000E9D439 /* SetOrientationHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8E0ABB2CD562D000E9D439 /* SetOrientationHandler.swift */; };
+		A1F00D012F00000000000001 /* SetHingeAngleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F00D012F00000000000002 /* SetHingeAngleHandler.swift */; };
 		5B8E0ABE2CD562F200E9D439 /* SetOrientationRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8E0ABD2CD562F200E9D439 /* SetOrientationRequest.swift */; };
+		A1F00D012F00000000000003 /* SetHingeAngleRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F00D012F00000000000004 /* SetHingeAngleRequest.swift */; };
 		B989DC7F4F55F4EBD9FD10C9 /* SetAppearanceRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA3B2307F723A0C1C707C50 /* SetAppearanceRequest.swift */; };
 		989F5A5E9E97797870C83F35 /* AppearanceResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A89F24DF7C8AD254B7EFE8B /* AppearanceResponse.swift */; };
 		986F4E9268A487A7FC35B4CA /* SetAppearanceHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BCFA7B93536729D3DF6160 /* SetAppearanceHandler.swift */; };
@@ -316,11 +318,13 @@
 		52F33A932AE6823100692902 /* StatusResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusResponse.swift; sourceTree = "<group>"; };
 		566C6ED5A08D754A03395D84 /* maestro-driver-iosTests-Bridging-Header.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "maestro-driver-iosTests-Bridging-Header.h"; sourceTree = "<group>"; };
 		5B8E0ABB2CD562D000E9D439 /* SetOrientationHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetOrientationHandler.swift; sourceTree = "<group>"; };
+		A1F00D012F00000000000002 /* SetHingeAngleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetHingeAngleHandler.swift; sourceTree = "<group>"; };
 		DFA3B2307F723A0C1C707C50 /* SetAppearanceRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetAppearanceRequest.swift; sourceTree = "<group>"; };
 		4A89F24DF7C8AD254B7EFE8B /* AppearanceResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceResponse.swift; sourceTree = "<group>"; };
 		F5BCFA7B93536729D3DF6160 /* SetAppearanceHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetAppearanceHandler.swift; sourceTree = "<group>"; };
 		4020AE5DE27FE7FDCA8C2617 /* AppearanceHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceHandler.swift; sourceTree = "<group>"; };
 		5B8E0ABD2CD562F200E9D439 /* SetOrientationRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetOrientationRequest.swift; sourceTree = "<group>"; };
+		A1F00D012F00000000000004 /* SetHingeAngleRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetHingeAngleRequest.swift; sourceTree = "<group>"; };
 		5D711D048386CB50800447DD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		610D58F82A45B5DA00B4BBEB /* ViewHierarchyHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewHierarchyHandler.swift; sourceTree = "<group>"; };
 		610D58FA2A49E3CA00B4BBEB /* AXClientSwizzler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AXClientSwizzler.swift; sourceTree = "<group>"; };
@@ -674,6 +678,7 @@
 				32ECCB252980449200A1A0A0 /* TouchRequest.swift */,
 				61C0AFE429C7AAB3005D1FC5 /* PressKeyRequest.swift */,
 				5B8E0ABD2CD562F200E9D439 /* SetOrientationRequest.swift */,
+				A1F00D012F00000000000004 /* SetHingeAngleRequest.swift */,
 				DFA3B2307F723A0C1C707C50 /* SetAppearanceRequest.swift */,
 				4A89F24DF7C8AD254B7EFE8B /* AppearanceResponse.swift */,
 				61C0AFE829C86378005D1FC5 /* PressButtonRequest.swift */,
@@ -721,6 +726,7 @@
 				61C0AFEC29C88926005D1FC5 /* EraseTextHandler.swift */,
 				61C0AFF029C8C01F005D1FC5 /* DeviceInfoHandler.swift */,
 				5B8E0ABB2CD562D000E9D439 /* SetOrientationHandler.swift */,
+				A1F00D012F00000000000002 /* SetHingeAngleHandler.swift */,
 				F5BCFA7B93536729D3DF6160 /* SetAppearanceHandler.swift */,
 				4020AE5DE27FE7FDCA8C2617 /* AppearanceHandler.swift */,
 				945DD44C29D6F73B004D8ECF /* SetPermissionsHandler.swift */,
@@ -1040,6 +1046,7 @@
 				610D58FB2A49E3CA00B4BBEB /* AXClientSwizzler.swift in Sources */,
 				F328D3E62A2A98E7000546D3 /* StringExtensions.swift in Sources */,
 				5B8E0ABC2CD562D000E9D439 /* SetOrientationHandler.swift in Sources */,
+				A1F00D012F00000000000001 /* SetHingeAngleHandler.swift in Sources */,
 				B989DC7F4F55F4EBD9FD10C9 /* SetAppearanceRequest.swift in Sources */,
 				989F5A5E9E97797870C83F35 /* AppearanceResponse.swift in Sources */,
 				986F4E9268A487A7FC35B4CA /* SetAppearanceHandler.swift in Sources */,
@@ -1050,6 +1057,7 @@
 				52F0B1B52B3C27F700C6471A /* KeyboardHandlerResponse.swift in Sources */,
 				52047F782A7A638E00BF982D /* StatusHandler.swift in Sources */,
 				5B8E0ABE2CD562F200E9D439 /* SetOrientationRequest.swift in Sources */,
+				A1F00D012F00000000000003 /* SetHingeAngleRequest.swift in Sources */,
 				945DD44B29D6F5D8004D8ECF /* SetPermissionsRequest.swift in Sources */,
 				613E87DF299BE78400FF8551 /* KeyModifierFlags.swift in Sources */,
 				521C1F122D86CE940024EE42 /* TerminateAppHandler.swift in Sources */,

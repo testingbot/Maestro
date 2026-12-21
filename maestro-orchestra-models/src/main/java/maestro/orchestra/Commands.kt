@@ -20,6 +20,7 @@
 package maestro.orchestra
 
 import maestro.device.DeviceOrientation
+import maestro.device.FoldPosture
 import maestro.KeyCode
 import maestro.Point
 import maestro.ScrollDirection
@@ -874,6 +875,53 @@ data class SetLocationCommand(
             longitude = longitude.evaluateScripts(jsEngine),
             label = label?.evaluateScripts(jsEngine)
         )
+    }
+}
+
+/**
+ * Sets the hinge of a foldable phone (iPhone Duo): a [FoldPosture] name (flat/open, closed/folded,
+ * halfFold/laptop) or an angle in degrees, 0 (folded) to 180 (flat). Either may use `${...}`.
+ */
+data class SetFoldPostureCommand(
+    val posture: String? = null,
+    val angle: String? = null,
+    override val label: String? = null,
+    override val optional: Boolean = false,
+) : Command {
+
+    override val originalDescription: String
+        get() = if (angle != null) "Set the hinge to $angle degrees" else "Set fold posture $posture"
+
+    override fun description(): String {
+        return label ?: originalDescription
+    }
+
+    /** The hinge angle in degrees. */
+    fun resolvedAngle(): Double {
+        if (angle != null) {
+            val degrees = angle.trim().toDoubleOrNull()
+                ?: error("setFoldPosture angle must be a number of degrees, got: $angle")
+            if (degrees < 0 || degrees > 180) error("setFoldPosture angle must be 0 (folded) to 180 (flat), got: $angle")
+            return degrees
+        }
+        val name = posture ?: error("setFoldPosture needs a posture or an angle")
+        return (FoldPosture.getByName(name) ?: error(unknownPosture(name))).degrees
+    }
+
+    override fun evaluateScripts(jsEngine: JsEngine): SetFoldPostureCommand {
+        val evaluated = copy(
+            posture = posture?.evaluateScripts(jsEngine)?.let { FoldPosture.getByName(it)?.name ?: error(unknownPosture(it)) },
+            angle = angle?.evaluateScripts(jsEngine),
+            label = label?.evaluateScripts(jsEngine),
+        )
+        evaluated.resolvedAngle()
+        return evaluated
+    }
+
+    companion object {
+        fun unknownPosture(name: String): String =
+            "Unknown fold posture: $name. Valid postures are: flat (open), closed (folded), halfFold (laptop), " +
+                "or use angle: 0..180 (case insensitive, underscores optional)"
     }
 }
 

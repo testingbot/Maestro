@@ -181,6 +181,10 @@ class XCTestIOSDevice(
         execute { client.setOrientation(orientation) }
     }
 
+    override fun setHingeAngle(degrees: Double) {
+        execute { client.setHingeAngle(degrees) }
+    }
+
     override fun isDarkModeEnabled(): Boolean {
         return execute { client.getAppearance().appearance == "dark" }
     }

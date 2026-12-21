@@ -191,6 +191,10 @@ class XCTestDriverClient(
         executeJsonRequest("setOrientation", SetOrientationRequest(orientation))
     }
 
+    fun setHingeAngle(degrees: Double) {
+        executeJsonRequest("setHingeAngle", SetHingeAngleRequest(degrees))
+    }
+
     fun setAppearance(appearance: String) {
         executeJsonRequest("setAppearance", SetAppearanceRequest(appearance))
     }
