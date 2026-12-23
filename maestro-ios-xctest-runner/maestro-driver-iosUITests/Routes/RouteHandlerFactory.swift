@@ -30,6 +30,8 @@ class RouteHandlerFactory {
             return SetOrientationHandler()
         case .setHingeAngle:
             return SetHingeAngleHandler()
+        case .setLocation:
+            return SetLocationHandler()
         case .setAppearance:
             return SetAppearanceHandler()
         case .appearance:

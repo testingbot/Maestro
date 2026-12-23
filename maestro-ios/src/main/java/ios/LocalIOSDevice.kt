@@ -134,7 +134,13 @@ class LocalIOSDevice(
     }
 
     override fun setLocation(latitude: Double, longitude: Double): Result<Unit, Throwable> {
-        return deviceController.setLocation(latitude, longitude)
+        return try {
+            // Simulators: simctl
+            deviceController.setLocation(latitude, longitude)
+        } catch (e: NotImplementedError) {
+            // Real devices: the XCTest runner
+            xcTestDevice.setLocation(latitude, longitude)
+        }
     }
 
     override fun setOrientation(orientation: String) {
