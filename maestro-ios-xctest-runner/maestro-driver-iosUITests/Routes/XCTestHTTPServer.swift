@@ -15,6 +15,7 @@ enum Route: String, CaseIterable {
     case deviceInfo
     case setOrientation
     case setHingeAngle
+    case setLocation
     case setAppearance
     case appearance
     case setPermissions

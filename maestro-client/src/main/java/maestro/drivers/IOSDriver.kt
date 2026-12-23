@@ -19,6 +19,7 @@
 
 package maestro.drivers
 
+import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.github.michaelbull.result.expect
 import device.IOSDevice
 import hierarchy.AXElement
@@ -458,7 +459,13 @@ class IOSDriver(
 
     override fun setLocation(latitude: Double, longitude: Double) {
         metrics.measured("operation", mapOf("command" to "setLocation")) {
-            runDeviceCall("setLocation") { iosDevice.setLocation(latitude, longitude).expect {} }
+            try {
+                runDeviceCall("setLocation") { iosDevice.setLocation(latitude, longitude).expect {} }
+            } catch (refused: XCUITestServerError.BadRequest) {
+                // BadRequest has no message of its own: without this the step fails without a reason
+                // (e.g. a physical device below iOS 16.4).
+                throw MaestroException.InvalidCommand(refused.runnerMessage(), refused)
+            }
         }
     }
 
@@ -691,6 +698,11 @@ class IOSDriver(
             )
         }
     }
+
+    /** The `errorMessage` of the runner's JSON answer, or the whole answer when it is something else. */
+    private fun XCUITestServerError.BadRequest.runnerMessage(): String =
+        runCatching { jacksonObjectMapper().readValue(clientMessage, xcuitest.api.Error::class.java).errorMessage }
+            .getOrDefault(errorResponse)
 
     companion object {
         const val NAME = "iOS Simulator"

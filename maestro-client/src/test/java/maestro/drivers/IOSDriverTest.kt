@@ -71,6 +71,20 @@ class IOSDriverTest {
     }
 
     @Test
+    fun `a setLocation the runner refuses fails with the runner's reason`() {
+        val reason = "setLocation requires iOS 16.4 or newer on a real device, this device runs iOS 15.8"
+        val iosDevice = mockk<IOSDevice>(relaxed = true)
+        every { iosDevice.setLocation(any(), any()) } throws XCUITestServerError.BadRequest(
+            "Request for setLocation failed with bad request 400",
+            """{"code":"precondition","errorMessage":"$reason"}""",
+        )
+
+        val thrown = assertThrows<MaestroException.InvalidCommand> { IOSDriver(iosDevice).setLocation(1.0, 2.0) }
+
+        assertThat(thrown.message).isEqualTo(reason)
+    }
+
+    @Test
     fun `XCTest finding the app gone is an app-not-running failure, not a crash`() {
         val iosDevice = mockk<IOSDevice>(relaxed = true)
         every { iosDevice.deviceInfo() } throws XCUITestServerError.AppNotRunning("Application com.example.app is not running")

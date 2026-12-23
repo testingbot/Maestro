@@ -195,6 +195,10 @@ class XCTestDriverClient(
         executeJsonRequest("setHingeAngle", SetHingeAngleRequest(degrees))
     }
 
+    fun setLocation(latitude: Double, longitude: Double) {
+        executeJsonRequest("setLocation", SetLocationRequest(latitude, longitude))
+    }
+
     fun setAppearance(appearance: String) {
         executeJsonRequest("setAppearance", SetAppearanceRequest(appearance))
     }

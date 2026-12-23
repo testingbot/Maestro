@@ -1,5 +1,6 @@
 package ios.xctest
 
+import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
 import device.IOSDevice
 import hierarchy.ViewHierarchy
@@ -174,7 +175,8 @@ class XCTestIOSDevice(
     }
 
     override fun setLocation(latitude: Double, longitude: Double): Result<Unit, Throwable> {
-        error("Not supported")
+        execute { client.setLocation(latitude, longitude) }
+        return Ok(Unit)
     }
 
     override fun setOrientation(orientation: String) {
